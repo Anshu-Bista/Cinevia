@@ -2,7 +2,7 @@ import 'package:cinevia/widgets/textfield_widget.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatefulWidget {
-  const new({super.key});
+  const LoginPage({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -11,7 +11,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final _gap = SizedBox(height: 8,);
+  final _gap = SizedBox(height: 8);
 
   @override
   Widget build(BuildContext context) {

@@ -1,17 +1,112 @@
+import 'package:cinevia/widgets/textfield_widget.dart';
 import 'package:flutter/material.dart';
 
-class RegistrationPage extends StatelessWidget {
-  const new({super.key});
+class RegistrationPage extends StatefulWidget {
+  const RegistrationPage({super.key});
+
+  @override
+  State<RegistrationPage> createState() => _RegistrationPageState();
+}
+
+class _RegistrationPageState extends State<RegistrationPage> {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController mobileController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
+  final _gap = SizedBox(height: 8);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          SizedBox(height:50),
-          Text("data"),
-          Text("data"),
-        ],
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/bg.png'),
+            fit: BoxFit.cover,
+            alignment: Alignment(0.7, 0),
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: .all(8),
+            child: Form(
+              child: Column(
+                children: [
+                  SizedBox(height: 90),
+                  Image.asset(
+                    "assets/images/logo.png",
+                    height: 100,
+                    width: 200,
+                  ),
+                  Text(
+                    "Every story begins somewhere.",
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.white,
+                      fontWeight: .bold,
+                    ),
+                  ),
+                  _gap,
+                  SizedBox(
+                    width: 300,
+                    child: Text(
+                      "Create your account and let your next movie adventure begin.",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 16, color: Colors.white),
+                    ),
+                  ),
+                  SizedBox(height: 60),
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.7,
+                    child: Column(
+                      children: [
+                        MyTextFieldWidget(
+                          controller: nameController,
+                          labelText: "Name",
+                          errorText: "Please enter your name",
+                          suffixIcon: Icons.person,
+                        ),
+                        _gap,
+                        MyTextFieldWidget(
+                          controller: emailController,
+                          labelText: "Email",
+                          errorText: "Please enter your email",
+                          suffixIcon: Icons.email,
+                        ),
+                        _gap,
+                        MyTextFieldWidget(
+                          controller: mobileController,
+                          labelText: "Mobile Number",
+                          errorText: "Please enter your mobile number",
+                          suffixIcon: Icons.phone,
+                        ),
+                        _gap,
+                        MyTextFieldWidget(
+                          controller: passwordController,
+                          labelText: "Password",
+                          errorText: "Please enter your password",
+                          suffixIcon: Icons.lock,
+                          onSuffixPressed: ,
+                        ),
+                        _gap,
+                        MyTextFieldWidget(
+                          controller: confirmPasswordController,
+                          labelText: "Confirm Password",
+                          errorText: "Please enter your confirmed password",
+                          suffixIcon: Icons.lock,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
