@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class DashboardPage extends StatelessWidget {
   const new({super.key});
