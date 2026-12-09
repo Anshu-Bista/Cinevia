@@ -31,7 +31,11 @@ class MyTextFieldWidget extends StatelessWidget {
         fillColor: Colors.white,
         labelText: labelText,
         labelStyle: TextStyle(color: Colors.deepPurple),
-        floatingLabelStyle: TextStyle(color: Colors.deepPurple, fontWeight: .bold),
+        floatingLabelStyle: TextStyle(
+          color: Colors.deepPurple,
+          fontWeight: .bold,
+        ),
+        contentPadding: .symmetric(horizontal: 16),
         border: OutlineInputBorder(),
         suffixIcon: IconButton(
           onPressed: onSuffixPressed,

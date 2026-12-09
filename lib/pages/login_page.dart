@@ -11,6 +11,8 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  
+  bool isPasswordHidden = true;
   final _gap = SizedBox(height: 8);
 
   @override
@@ -68,7 +70,15 @@ class _LoginPageState extends State<LoginPage> {
                           controller: passwordController,
                           labelText: "Password",
                           errorText: "Please enter your password",
-                          suffixIcon: Icons.lock,
+                          isObscure: isPasswordHidden,
+                          suffixIcon: isPasswordHidden 
+                          ? Icons.lock
+                          :Icons.lock_open,
+                          onSuffixPressed: (){
+                            setState(() {
+                              isPasswordHidden =! isPasswordHidden;
+                            });
+                          },
                         ),
                       ],
                     ),

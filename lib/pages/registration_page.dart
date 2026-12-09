@@ -15,7 +15,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
       TextEditingController();
-  final _gap = SizedBox(height: 8);
+
+  bool isPasswordHidden = true;
+  bool isConfirmPasswordHidden = true;
+  final _gap = SizedBox(height: 14);
 
   @override
   Widget build(BuildContext context) {
@@ -89,15 +92,31 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           controller: passwordController,
                           labelText: "Password",
                           errorText: "Please enter your password",
-                          suffixIcon: Icons.lock,
-                          onSuffixPressed: ,
+                          isObscure: isPasswordHidden,
+                          suffixIcon: isPasswordHidden
+                              ? Icons.lock
+                              : Icons.lock_open,
+                          onSuffixPressed: () {
+                            setState(() {
+                              isPasswordHidden = !isPasswordHidden;
+                            });
+                          },
                         ),
                         _gap,
                         MyTextFieldWidget(
                           controller: confirmPasswordController,
                           labelText: "Confirm Password",
                           errorText: "Please enter your confirmed password",
-                          suffixIcon: Icons.lock,
+                          isObscure: isConfirmPasswordHidden,
+                          suffixIcon: isConfirmPasswordHidden
+                              ? Icons.lock
+                              : Icons.lock_open,
+                          onSuffixPressed: () {
+                            setState(() {
+                              isConfirmPasswordHidden =
+                                  !isConfirmPasswordHidden;
+                            });
+                          },
                         ),
                       ],
                     ),
