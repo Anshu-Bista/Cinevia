@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class RegistrationPage extends StatelessWidget {
@@ -5,6 +6,14 @@ class RegistrationPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: Column(
+        children: [
+          SizedBox(height:50),
+          Text("data"),
+          Text("data"),
+        ],
+      ),
+    );
   }
 }
