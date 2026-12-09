@@ -1,6 +1,5 @@
 import 'package:cinevia/widgets/textfield_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class LoginPage extends StatefulWidget {
   const new({super.key});
@@ -10,22 +9,75 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final _gap = SizedBox(height: 8,);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          SizedBox(height: 50),
-          Text("data"),
-          Text("data"),
-          MyTextFieldWidget(
-            controller: nameController,
-            labelText: "Name",
-            errorText: "Please enter your name",
-            suffixIcon: Icons.person,
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/bg.png'),
+            fit: BoxFit.cover,
+            alignment: Alignment(0.7, 0),
           ),
-        ],
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: .all(8.0),
+            child: Form(
+              child: Column(
+                children: [
+                  SizedBox(height: 80),
+                  Image.asset(
+                    "assets/images/logo.png",
+                    height: 200,
+                    width: 200,
+                  ),
+
+                  Text(
+                    "Welcome back to the movies.",
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.white,
+                      fontWeight: .bold,
+                    ),
+                  ),
+                  _gap,
+                  Text(
+                    "Your next favorite story is just a ticket away.",
+                    style: TextStyle(fontSize: 16, color: Colors.white),
+                  ),
+                  SizedBox(height: 90),
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.7,
+                    child: Column(
+                      children: [
+                        MyTextFieldWidget(
+                          controller: emailController,
+                          labelText: "Email",
+                          errorText: "Please enter your email",
+                          suffixIcon: Icons.email,
+                        ),
+                        _gap,
+                        MyTextFieldWidget(
+                          controller: passwordController,
+                          labelText: "Password",
+                          errorText: "Please enter your password",
+                          suffixIcon: Icons.lock,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -28,12 +28,14 @@ class MyTextFieldWidget extends StatelessWidget {
       keyboardType: TextInputType.number,
       decoration: InputDecoration(
         filled: true,
-        fillColor: const Color.fromARGB(255, 238, 237, 234),
+        fillColor: Colors.white,
         labelText: labelText,
+        labelStyle: TextStyle(color: Colors.deepPurple),
+        floatingLabelStyle: TextStyle(color: Colors.deepPurple, fontWeight: .bold),
         border: OutlineInputBorder(),
         suffixIcon: IconButton(
           onPressed: onSuffixPressed,
-          icon: Icon(suffixIcon),
+          icon: Icon(suffixIcon, color: Colors.deepPurple),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
