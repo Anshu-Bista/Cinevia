@@ -17,17 +17,18 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController passwordController = TextEditingController();
 
   bool isPasswordHidden = true;
+  final _formKey = GlobalKey<FormState>();
   final TapGestureRecognizer _registrationRecognizer = TapGestureRecognizer();
   final _gap = SizedBox(height: 8);
 
   @override
-void dispose() {
-  emailController.dispose();
-  passwordController.dispose();
-  _registrationRecognizer.dispose();
-  
-  super.dispose();
-}
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    _registrationRecognizer.dispose();
+
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +48,7 @@ void dispose() {
             child: Padding(
               padding: .all(8.0),
               child: Form(
+                key: _formKey,
                 child: Column(
                   children: [
                     SizedBox(height: 80),
@@ -115,11 +117,11 @@ void dispose() {
                             alignment: Alignment.bottomRight,
                             child: RichText(
                               text: TextSpan(
-                                text: "Already have an account?  ",
+                                text: "Don't have an account?  ",
                                 style: TextStyle(color: Colors.white),
                                 children: [
                                   TextSpan(
-                                    text: "Login",
+                                    text: "Sign up",
                                     style: TextStyle(
                                       color: Colors.amber[300],
                                       fontWeight: .bold,

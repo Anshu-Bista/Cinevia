@@ -10,6 +10,9 @@ class MyTextFieldWidget extends StatelessWidget {
 
     required this.suffixIcon,
     this.onSuffixPressed,
+
+    this.validator,
+    this.keyboardType = TextInputType.text,
   });
 
   final TextEditingController controller;
@@ -20,12 +23,15 @@ class MyTextFieldWidget extends StatelessWidget {
   final IconData suffixIcon;
   final VoidCallback? onSuffixPressed;
 
+  final String? Function(String?)? validator;
+  final TextInputType keyboardType;
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       obscureText: isObscure,
       controller: controller,
-      keyboardType: TextInputType.number,
+      keyboardType: keyboardType,
       decoration: InputDecoration(
         filled: true,
         fillColor: Colors.white,
@@ -47,24 +53,22 @@ class MyTextFieldWidget extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: Colors.deepPurple),
+          borderSide: BorderSide(color: Color.fromARGB(255, 192, 145, 5)),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
           borderSide: BorderSide(color: Colors.black),
         ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: Colors.black),
-        ),
       ),
       cursorColor: Colors.indigo,
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return errorText;
-        }
-        return null;
-      },
+      validator:
+          validator ??
+          (value) {
+            if (value == null || value.isEmpty) {
+              return errorText;
+            }
+            return null;
+          },
     );
   }
 }

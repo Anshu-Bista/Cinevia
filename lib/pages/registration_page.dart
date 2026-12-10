@@ -22,6 +22,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
   bool isPasswordHidden = true;
   bool isConfirmPasswordHidden = true;
 
+  final _formKey = GlobalKey<FormState>();
   final TapGestureRecognizer _loginRecognizer = TapGestureRecognizer();
   final _gap = SizedBox(height: 14);
 
@@ -56,6 +57,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
             child: Padding(
               padding: .all(8),
               child: Form(
+                key: _formKey,
                 child: Column(
                   children: [
                     SizedBox(height: 90),
@@ -98,6 +100,19 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             labelText: "Email",
                             errorText: "Please enter your email",
                             suffixIcon: Icons.email,
+                            keyboardType: TextInputType.emailAddress,
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return "Please enter your email";
+                              }
+
+                              if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
+                                  .hasMatch(value.trim())) {
+                                return "Enter a valid email address";
+                              }
+
+                              return null;
+                            },
                           ),
                           _gap,
                           MyTextFieldWidget(
@@ -105,6 +120,19 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             labelText: "Mobile Number",
                             errorText: "Please enter your mobile number",
                             suffixIcon: Icons.phone,
+                            keyboardType: TextInputType.phone,
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return "Please enter your mobile number";
+                              }
+
+                              if (!RegExp(r'^\+?[0-9]{7,15}$')
+                                  .hasMatch(value.trim())) {
+                                return "Enter a valid mobile number";
+                              }
+
+                              return null;
+                            },
                           ),
                           _gap,
                           MyTextFieldWidget(
@@ -119,6 +147,17 @@ class _RegistrationPageState extends State<RegistrationPage> {
                               setState(() {
                                 isPasswordHidden = !isPasswordHidden;
                               });
+                            },
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "Please enter your password";
+                              }
+
+                              if (value.length < 8) {
+                                return "Password must contain at least 8 characters";
+                              }
+
+                              return null;
                             },
                           ),
                           _gap,
@@ -135,6 +174,17 @@ class _RegistrationPageState extends State<RegistrationPage> {
                                 isConfirmPasswordHidden =
                                     !isConfirmPasswordHidden;
                               });
+                            },
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "Please confirm your password";
+                              }
+
+                              if (value != passwordController.text) {
+                                return "Passwords do not match";
+                              }
+
+                              return null;
                             },
                           ),
                           _gap,
