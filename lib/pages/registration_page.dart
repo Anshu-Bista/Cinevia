@@ -1,3 +1,5 @@
+import 'package:cinevia/pages/dashboard_page.dart';
+import 'package:cinevia/widgets/button_widget.dart';
 import 'package:cinevia/widgets/textfield_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -116,6 +118,21 @@ class _RegistrationPageState extends State<RegistrationPage> {
                               isConfirmPasswordHidden =
                                   !isConfirmPasswordHidden;
                             });
+                          },
+                        ),
+                        _gap,
+                        MyButtonWidget(
+                          text: "Login",
+                          width: double.infinity,
+                          backgroundColor: Colors.deepPurple,
+                          pressedColor: Colors.purple,
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => DashboardPage(),
+                              ),
+                            );
                           },
                         ),
                       ],
