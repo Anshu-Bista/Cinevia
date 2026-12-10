@@ -1,6 +1,7 @@
-import 'package:cinevia/pages/dashboard_page.dart';
+import 'package:cinevia/pages/login_page.dart';
 import 'package:cinevia/widgets/button_widget.dart';
 import 'package:cinevia/widgets/textfield_widget.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class RegistrationPage extends StatefulWidget {
@@ -20,7 +21,22 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
   bool isPasswordHidden = true;
   bool isConfirmPasswordHidden = true;
+
+  final TapGestureRecognizer _loginRecognizer = TapGestureRecognizer();
   final _gap = SizedBox(height: 14);
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    mobileController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+
+    _loginRecognizer.dispose();
+
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,110 +51,143 @@ class _RegistrationPageState extends State<RegistrationPage> {
             alignment: Alignment(0.7, 0),
           ),
         ),
-        child: SafeArea(
-          child: Padding(
-            padding: .all(8),
-            child: Form(
-              child: Column(
-                children: [
-                  SizedBox(height: 90),
-                  Image.asset(
-                    "assets/images/logo.png",
-                    height: 100,
-                    width: 200,
-                  ),
-                  Text(
-                    "Every story begins somewhere.",
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.white,
-                      fontWeight: .bold,
+        child: SingleChildScrollView(
+          child: SafeArea(
+            child: Padding(
+              padding: .all(8),
+              child: Form(
+                child: Column(
+                  children: [
+                    SizedBox(height: 90),
+                    Image.asset(
+                      "assets/images/logo.png",
+                      height: 100,
+                      width: 200,
                     ),
-                  ),
-                  _gap,
-                  SizedBox(
-                    width: 300,
-                    child: Text(
-                      "Create your account and let your next movie adventure begin.",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 16, color: Colors.white),
+                    Text(
+                      "Every story begins somewhere.",
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.white,
+                        fontWeight: .bold,
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 60),
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.7,
-                    child: Column(
-                      children: [
-                        MyTextFieldWidget(
-                          controller: nameController,
-                          labelText: "Name",
-                          errorText: "Please enter your name",
-                          suffixIcon: Icons.person,
-                        ),
-                        _gap,
-                        MyTextFieldWidget(
-                          controller: emailController,
-                          labelText: "Email",
-                          errorText: "Please enter your email",
-                          suffixIcon: Icons.email,
-                        ),
-                        _gap,
-                        MyTextFieldWidget(
-                          controller: mobileController,
-                          labelText: "Mobile Number",
-                          errorText: "Please enter your mobile number",
-                          suffixIcon: Icons.phone,
-                        ),
-                        _gap,
-                        MyTextFieldWidget(
-                          controller: passwordController,
-                          labelText: "Password",
-                          errorText: "Please enter your password",
-                          isObscure: isPasswordHidden,
-                          suffixIcon: isPasswordHidden
-                              ? Icons.lock
-                              : Icons.lock_open,
-                          onSuffixPressed: () {
-                            setState(() {
-                              isPasswordHidden = !isPasswordHidden;
-                            });
-                          },
-                        ),
-                        _gap,
-                        MyTextFieldWidget(
-                          controller: confirmPasswordController,
-                          labelText: "Confirm Password",
-                          errorText: "Please enter your confirmed password",
-                          isObscure: isConfirmPasswordHidden,
-                          suffixIcon: isConfirmPasswordHidden
-                              ? Icons.lock
-                              : Icons.lock_open,
-                          onSuffixPressed: () {
-                            setState(() {
-                              isConfirmPasswordHidden =
-                                  !isConfirmPasswordHidden;
-                            });
-                          },
-                        ),
-                        _gap,
-                        MyButtonWidget(
-                          text: "Login",
-                          width: double.infinity,
-                          backgroundColor: Colors.deepPurple,
-                          pressedColor: Colors.purple,
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => DashboardPage(),
+                    _gap,
+                    SizedBox(
+                      width: 300,
+                      child: Text(
+                        "Create your account and let your next movie adventure begin.",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 16, color: Colors.white),
+                      ),
+                    ),
+                    SizedBox(height: 60),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.7,
+                      child: Column(
+                        children: [
+                          MyTextFieldWidget(
+                            controller: nameController,
+                            labelText: "Name",
+                            errorText: "Please enter your name",
+                            suffixIcon: Icons.person,
+                          ),
+                          _gap,
+                          MyTextFieldWidget(
+                            controller: emailController,
+                            labelText: "Email",
+                            errorText: "Please enter your email",
+                            suffixIcon: Icons.email,
+                          ),
+                          _gap,
+                          MyTextFieldWidget(
+                            controller: mobileController,
+                            labelText: "Mobile Number",
+                            errorText: "Please enter your mobile number",
+                            suffixIcon: Icons.phone,
+                          ),
+                          _gap,
+                          MyTextFieldWidget(
+                            controller: passwordController,
+                            labelText: "Password",
+                            errorText: "Please enter your password",
+                            isObscure: isPasswordHidden,
+                            suffixIcon: isPasswordHidden
+                                ? Icons.lock
+                                : Icons.lock_open,
+                            onSuffixPressed: () {
+                              setState(() {
+                                isPasswordHidden = !isPasswordHidden;
+                              });
+                            },
+                          ),
+                          _gap,
+                          MyTextFieldWidget(
+                            controller: confirmPasswordController,
+                            labelText: "Confirm Password",
+                            errorText: "Please enter your confirmed password",
+                            isObscure: isConfirmPasswordHidden,
+                            suffixIcon: isConfirmPasswordHidden
+                                ? Icons.lock
+                                : Icons.lock_open,
+                            onSuffixPressed: () {
+                              setState(() {
+                                isConfirmPasswordHidden =
+                                    !isConfirmPasswordHidden;
+                              });
+                            },
+                          ),
+                          _gap,
+                          MyButtonWidget(
+                            text: "Sign Up",
+                            width: double.infinity,
+                            backgroundColor: Colors.deepPurple,
+                            foregroundColor: Colors.white,
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => LoginPage(),
+                                ),
+                              );
+                            },
+                          ),
+                          _gap,
+                          Align(
+                            alignment: Alignment.bottomRight,
+                            child: RichText(
+                              text: TextSpan(
+                                text: "Already have an account?  ",
+                                style: TextStyle(color: Colors.white),
+                                children: [
+                                  TextSpan(
+                                    text: "Login",
+                                    style: TextStyle(
+                                      color: Colors.amber[300],
+                                      fontWeight: .bold,
+                                      fontSize: 16,
+                                      decoration: TextDecoration.underline,
+                                      decorationColor: Colors.amber,
+                                    ),
+                                    recognizer: _loginRecognizer
+                                      ..onTap = () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => LoginPage(),
+                                          ),
+                                        );
+                                      },
+                                  ),
+                                ],
                               ),
-                            );
-                          },
-                        ),
-                      ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
