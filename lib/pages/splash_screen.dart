@@ -1,4 +1,4 @@
-import 'package:cinevia/pages/login_page.dart';
+import 'package:cinevia/pages/onboarding1_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
@@ -19,7 +19,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const LoginPage()),
+        MaterialPageRoute(builder: (context) => const Onboarding1Page()),
       );
     });
   }
