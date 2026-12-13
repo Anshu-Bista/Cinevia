@@ -17,31 +17,21 @@ class MyTextButtonWidget extends StatelessWidget {
   final Color pressedBorderColor;
   final double fontSize;
 
-
   @override
   Widget build(BuildContext context) {
-return TextButton(
+    return TextButton(
       style: ButtonStyle(
         foregroundColor: WidgetStateProperty.all(textColor),
-        textStyle: WidgetStateProperty.all(
-          TextStyle(fontSize: fontSize),
-        ),
-        side: WidgetStateProperty.resolveWith<BorderSide>(
-          (states) {
-            if (states.contains(WidgetState.pressed)) {
-              return BorderSide(
-                color: pressedBorderColor,
-                width: 2,
-              );
-            }
-            return BorderSide.none;
-          },
-        ),
+        textStyle: WidgetStateProperty.all(TextStyle(fontSize: fontSize)),
+        side: WidgetStateProperty.resolveWith<BorderSide>((states) {
+          if (states.contains(WidgetState.pressed)) {
+            return BorderSide(color: pressedBorderColor, width: 2);
+          }
+          return BorderSide.none;
+        }),
       ),
       onPressed: onPressed,
       child: Text(text),
     );
   }
 }
-
-

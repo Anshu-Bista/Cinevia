@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class MyTextFieldWidget extends StatelessWidget {
+class TextFormFielddWidget extends StatelessWidget {
   const new({
     super.key,
     required this.controller,

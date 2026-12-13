@@ -1,3 +1,4 @@
+import 'package:cinevia/models/login_model.dart';
 import 'package:cinevia/pages/dashboard_page.dart';
 import 'package:cinevia/pages/registration_page.dart';
 import 'package:cinevia/widgets/button_widget.dart';
@@ -16,6 +17,8 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
+  final LoginModel loginModel = LoginModel();
+  
   bool isPasswordHidden = true;
   final _formKey = GlobalKey<FormState>();
   final TapGestureRecognizer _registrationRecognizer = TapGestureRecognizer();
@@ -76,14 +79,15 @@ class _LoginPageState extends State<LoginPage> {
                       width: MediaQuery.of(context).size.width * 0.7,
                       child: Column(
                         children: [
-                          MyTextFieldWidget(
+                          TextFormFielddWidget(
                             controller: emailController,
                             labelText: "Email",
                             errorText: "Please enter your email",
                             suffixIcon: Icons.email,
+                            validator: loginModel.validateEmail,
                           ),
                           _gap,
-                          MyTextFieldWidget(
+                          TextFormFielddWidget(
                             controller: passwordController,
                             labelText: "Password",
                             errorText: "Please enter your password",
@@ -96,6 +100,7 @@ class _LoginPageState extends State<LoginPage> {
                                 isPasswordHidden = !isPasswordHidden;
                               });
                             },
+                            validator: loginModel.validatePassword,
                           ),
                           _gap,
                           MyButtonWidget(
@@ -104,12 +109,16 @@ class _LoginPageState extends State<LoginPage> {
                             backgroundColor: Colors.deepPurple,
                             foregroundColor: Colors.white,
                             onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => DashboardPage(),
-                                ),
-                              );
+                              if (_formKey.currentState!.validate()) {
+                                if(loginModel.isValid){
+                                  Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => DashboardPage(),
+                                  ),
+                                );
+                                }
+                              }
                             },
                           ),
                           _gap,

@@ -1,4 +1,5 @@
 import 'package:cinevia/pages/login_page.dart';
+import 'package:cinevia/models/registration_model.dart';
 import 'package:cinevia/widgets/button_widget.dart';
 import 'package:cinevia/widgets/textfield_widget.dart';
 import 'package:flutter/gestures.dart';
@@ -18,6 +19,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
       TextEditingController();
+
+  final RegistrationModel registrationModel = RegistrationModel();
 
   bool isPasswordHidden = true;
   bool isConfirmPasswordHidden = true;
@@ -88,54 +91,33 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       width: MediaQuery.of(context).size.width * 0.7,
                       child: Column(
                         children: [
-                          MyTextFieldWidget(
+                          TextFormFielddWidget(
                             controller: nameController,
                             labelText: "Name",
                             errorText: "Please enter your name",
                             suffixIcon: Icons.person,
+                            validator: registrationModel.validateName,
                           ),
                           _gap,
-                          MyTextFieldWidget(
+                          TextFormFielddWidget(
                             controller: emailController,
                             labelText: "Email",
                             errorText: "Please enter your email",
                             suffixIcon: Icons.email,
                             keyboardType: TextInputType.emailAddress,
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return "Please enter your email";
-                              }
-
-                              if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
-                                  .hasMatch(value.trim())) {
-                                return "Enter a valid email address";
-                              }
-
-                              return null;
-                            },
+                            validator: registrationModel.validateEmail,
                           ),
                           _gap,
-                          MyTextFieldWidget(
+                          TextFormFielddWidget(
                             controller: mobileController,
                             labelText: "Mobile Number",
                             errorText: "Please enter your mobile number",
                             suffixIcon: Icons.phone,
                             keyboardType: TextInputType.phone,
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return "Please enter your mobile number";
-                              }
-
-                              if (!RegExp(r'^\+?[0-9]{7,15}$')
-                                  .hasMatch(value.trim())) {
-                                return "Enter a valid mobile number";
-                              }
-
-                              return null;
-                            },
+                            validator: registrationModel.validateMobile,
                           ),
                           _gap,
-                          MyTextFieldWidget(
+                          TextFormFielddWidget(
                             controller: passwordController,
                             labelText: "Password",
                             errorText: "Please enter your password",
@@ -148,20 +130,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                                 isPasswordHidden = !isPasswordHidden;
                               });
                             },
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return "Please enter your password";
-                              }
-
-                              if (value.length < 8) {
-                                return "Password must contain at least 8 characters";
-                              }
-
-                              return null;
-                            },
+                            validator: registrationModel.validatePassword,
                           ),
                           _gap,
-                          MyTextFieldWidget(
+                          TextFormFielddWidget(
                             controller: confirmPasswordController,
                             labelText: "Confirm Password",
                             errorText: "Please enter your confirmed password",
@@ -175,17 +147,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                                     !isConfirmPasswordHidden;
                               });
                             },
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return "Please confirm your password";
-                              }
-
-                              if (value != passwordController.text) {
-                                return "Passwords do not match";
-                              }
-
-                              return null;
-                            },
+                            validator:
+                                registrationModel.validateConfirmPassword,
                           ),
                           _gap,
                           MyButtonWidget(
@@ -194,12 +157,16 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             backgroundColor: Colors.deepPurple,
                             foregroundColor: Colors.white,
                             onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => LoginPage(),
-                                ),
-                              );
+                              if (_formKey.currentState!.validate()) {
+                                if (registrationModel.isValid) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => LoginPage(),
+                                    ),
+                                  );
+                                }
+                              }
                             },
                           ),
                           _gap,
