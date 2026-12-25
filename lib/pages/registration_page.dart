@@ -3,7 +3,7 @@ import 'package:cinevia/models/registration_model.dart';
 import 'package:cinevia/widgets/button_widget.dart';
 import 'package:cinevia/widgets/textfield_widget.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -104,7 +104,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             labelText: "Email",
                             errorText: "Please enter your email",
                             suffixIcon: Icons.email,
-                            keyboardType: TextInputType.emailAddress,
                             validator: registrationModel.validateEmail,
                           ),
                           _gap,

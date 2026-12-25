@@ -1,6 +1,6 @@
 import 'package:cinevia/pages/registration_page.dart';
 import 'package:cinevia/widgets/button_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Onboarding3Page extends StatelessWidget {
   const new({super.key});

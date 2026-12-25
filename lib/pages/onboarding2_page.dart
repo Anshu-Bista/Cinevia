@@ -2,7 +2,7 @@ import 'package:cinevia/pages/onboarding3_page.dart';
 import 'package:cinevia/pages/registration_page.dart';
 import 'package:cinevia/widgets/page_indicator_widget.dart';
 import 'package:cinevia/widgets/text_button_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Onboarding2Page extends StatelessWidget {
   const new({super.key});
