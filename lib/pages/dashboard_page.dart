@@ -19,7 +19,12 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: lstBottomPage[_selectedIndex],
+
+      body: Padding(
+        padding: .symmetric(horizontal: 16, vertical: 10),
+        child: lstBottomPage[_selectedIndex],
+      ),
+
       bottomNavigationBar: BottomNavigationBar(
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
