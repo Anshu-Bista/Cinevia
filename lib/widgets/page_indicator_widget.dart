@@ -14,7 +14,6 @@ class PageIndicatorWidget extends StatelessWidget {
     this.spacing = 8,
   });
 
-  
   final int itemCount;
   final int currentIndex;
 
@@ -24,28 +23,32 @@ class PageIndicatorWidget extends StatelessWidget {
 
   final double dotSize;
   final double spacing;
-
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: List.generate(itemCount, ((index) {
-        final isActive = index == currentIndex;
+    return Center(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: List.generate(itemCount, (index) {
+          final isActive = index == currentIndex;
 
-        return Padding(
-          padding: .only(right: index == itemCount - 1 ? 0 : spacing),
-          child: Container(
-            width: dotSize,
-            height: dotSize,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: isActive ? activeColor : inactiveColor,
-              border: !isActive && inactiveBorderColor != null
-                  ? Border.all(color: inactiveBorderColor!, width: 1.5)
-                  : null,
+          return Padding(
+            padding: EdgeInsets.only(
+              right: index == itemCount - 1 ? 0 : spacing,
             ),
-          ),
-        );
-      })),
+            child: Container(
+              width: dotSize,
+              height: dotSize,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isActive ? activeColor : inactiveColor,
+                border: !isActive && inactiveBorderColor != null
+                    ? Border.all(color: inactiveBorderColor!, width: 1.5)
+                    : null,
+              ),
+            ),
+          );
+        }),
+      ),
     );
   }
 }

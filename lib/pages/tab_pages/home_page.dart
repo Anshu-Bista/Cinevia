@@ -1,5 +1,6 @@
 import 'package:cinevia/widgets/movie_card_widget.dart';
-import 'package:flutter/widgets.dart';
+import 'package:cinevia/widgets/movie_carousel_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -31,29 +32,38 @@ class HomePage extends StatelessWidget {
       },
     ];
 
-    return SizedBox.expand(
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: NeverScrollableScrollPhysics(),
-        itemCount: movies.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 12,
-          childAspectRatio: 0.54,
-        ),
-
-        itemBuilder: (context, index) {
-          final movie = movies[index];
-          return MovieCardWidget(
-            imageUrl: movie['imageUrl']!,
-            title: movie['title']!,
-            genre: movie['genre']!,
-            rating: movie['rating']!,
-            language: movie['language']!,
-          );
-        },
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          MovieCarouselWidget(),
+      
+          SizedBox(height: 30),
+      
+          GridView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: movies.length,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 0.54,
+            ),
+      
+            itemBuilder: (context, index) {
+              final movie = movies[index];
+              return MovieCardWidget(
+                imageUrl: movie['imageUrl']!,
+                title: movie['title']!,
+                genre: movie['genre']!,
+                rating: movie['rating']!,
+                language: movie['language']!,
+              );
+            },
+          ),
+        ],
       ),
     );
   }
 }
+
