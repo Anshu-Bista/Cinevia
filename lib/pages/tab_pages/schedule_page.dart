@@ -5,6 +5,8 @@ class SchedulePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox.expand(child: Text("schedule"),);
+    return const SizedBox.expand(
+      child: Text('schedule'),
+    );
   }
 }

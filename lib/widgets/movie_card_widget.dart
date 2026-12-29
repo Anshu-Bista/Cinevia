@@ -1,12 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 class MovieCardWidget extends StatelessWidget {
-  final String imageUrl;
-  final String title;
-  final String genre;
-  final String rating;
-  final String language;
-
   const MovieCardWidget({
     super.key,
     required this.imageUrl,
@@ -15,6 +9,12 @@ class MovieCardWidget extends StatelessWidget {
     required this.rating,
     required this.language,
   });
+
+  final String imageUrl;
+  final String title;
+  final String genre;
+  final String rating;
+  final String language;
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +35,17 @@ class MovieCardWidget extends StatelessWidget {
               top: 1,
               right: 1,
               child: Container(
-                padding: .all(8),
+                padding: const .all(8),
                 decoration: BoxDecoration(
-                  color: Color.fromARGB(255, 192, 145, 5),
+                  color: const Color.fromARGB(255, 192, 145, 5),
                   borderRadius: BorderRadius.circular(5),
                 ),
                 child: Text(
                   rating,
-                  style: TextStyle(color: Colors.white, fontWeight: .bold),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: .bold,
+                  ),
                 ),
               ),
             ),
@@ -51,14 +54,14 @@ class MovieCardWidget extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: TextStyle(fontWeight: .bold, fontSize: 16),
+          style: const TextStyle(fontWeight: .bold, fontSize: 16),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
         Text(
           '$language · $genre',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 13),
+          style: const TextStyle(fontSize: 13),
           maxLines: 2,
         ),
       ],

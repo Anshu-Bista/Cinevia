@@ -1,5 +1,6 @@
 
 import 'package:cinevia/pages/splash_screen.dart';
+import 'package:cinevia/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyApp extends StatelessWidget {
@@ -9,7 +10,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
+      theme: AppTheme.darkTheme,
+      home: const SplashScreen(),
     );
   }
 }

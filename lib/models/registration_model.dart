@@ -1,11 +1,4 @@
 class RegistrationModel {
-  // Registration data
-  String name;
-  String email;
-  String mobile;
-  String password;
-  String confirmPassword;
-
   RegistrationModel({
     this.name = '',
     this.email = '',
@@ -13,6 +6,13 @@ class RegistrationModel {
     this.password = '',
     this.confirmPassword = '',
   });
+
+  // Registration data
+  String name;
+  String email;
+  String mobile;
+  String password;
+  String confirmPassword;
 
   // Name validation
   String? validateName(String? value) {
@@ -47,7 +47,7 @@ class RegistrationModel {
     if (!RegExp(r'^(?:\+977)?9[678][0-9]{8}$').hasMatch(value.trim())) {
       return 'Enter a valid Nepali mobile number';
     }
-    
+
     mobile = value.trim();
     return null;
   }

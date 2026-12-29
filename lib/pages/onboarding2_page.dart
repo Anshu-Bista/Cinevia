@@ -13,7 +13,7 @@ class Onboarding2Page extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: .all(8.0),
+          padding: const .all(8.0),
           child: Column(
             children: [
               _gap,
@@ -23,16 +23,15 @@ class Onboarding2Page extends StatelessWidget {
                 child: Image.asset('assets/images/onboard2.png'),
               ),
               _gap,
-              Text("Your seats, your choice.",
-              style: TextStyle(
-                fontWeight: .bold,
-                fontSize: 20
-              ),),
+              const Text(
+                'Your seats, your choice.',
+                style: TextStyle(fontWeight: .bold, fontSize: 20),
+              ),
               _gap,
-              SizedBox(
+              const SizedBox(
                 width: 350,
                 child: Text(
-                  "Choose your preferred cinema, explore showtimes and select your favorite seats with ease.",
+                  'Choose your preferred cinema, explore showtimes and select your favorite seats with ease.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 16),
                 ),
@@ -42,24 +41,24 @@ class Onboarding2Page extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   MyTextButtonWidget(
-                    text: "Skip",
+                    text: 'Skip',
                     onPressed: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => RegistrationPage(),
+                          builder: (context) => const RegistrationPage(),
                         ),
                       );
                     },
                   ),
-                  PageIndicatorWidget(itemCount: 3, currentIndex: 1),
+                  const PageIndicatorWidget(itemCount: 3, currentIndex: 1),
                   MyTextButtonWidget(
-                    text: "Next",
+                    text: 'Next',
                     onPressed: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => Onboarding3Page(),
+                          builder: (context) => const Onboarding3Page(),
                         ),
                       );
                     },

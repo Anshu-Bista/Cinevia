@@ -1,16 +1,18 @@
+
+import 'package:cinevia/theme/app_color.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfileMenuItemWidget extends StatelessWidget {
-  const ProfileMenuItemWidget({
+  const new({
     super.key,
-    required this.icon,
     required this.title,
+    required this.icon,
     required this.isSelected,
     required this.onTap,
   });
 
-  final IconData icon;
   final String title;
+  final IconData icon;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -18,40 +20,42 @@ class ProfileMenuItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
       child: Container(
         height: 48,
-        width: double.infinity,
-        padding: const .all(8),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF29251A) : Colors.transparent,
-          borderRadius: BorderRadius.circular(5),
+          color: isSelected
+              ? AppColor.selectedSurface
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
           border: isSelected
               ? const Border(
                   left: BorderSide(
-                    color: Color.fromARGB(255, 192, 145, 5),
+                    color: AppColor.primary,
                     width: 3,
                   ),
                 )
               : null,
         ),
-
         child: Row(
           children: [
             Icon(
               icon,
               color: isSelected
-                  ? const Color.fromARGB(255, 192, 145, 5)
-                  : Colors.grey,
+                  ? AppColor.primary
+                  : AppColor.textMuted,
             ),
-            const SizedBox(
-              width: 14,
-            ),
+            const SizedBox(width: 12),
             Text(
               title,
               style: TextStyle(
-                fontSize: 16,
-                color: isSelected ? Colors.black : Colors.grey,
-                fontWeight: FontWeight.bold,
+                color: isSelected
+                    ? AppColor.textPrimary
+                    : AppColor.textSecondary,
+                fontWeight: isSelected
+                    ? FontWeight.bold
+                    : FontWeight.normal,
               ),
             ),
           ],

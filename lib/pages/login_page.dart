@@ -18,11 +18,11 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController passwordController = TextEditingController();
 
   final LoginModel loginModel = LoginModel();
-  
+
   bool isPasswordHidden = true;
   final _formKey = GlobalKey<FormState>();
   final TapGestureRecognizer _registrationRecognizer = TapGestureRecognizer();
-  final _gap = SizedBox(height: 8);
+  final _gap = const SizedBox(height: 8);
 
   @override
   void dispose() {
@@ -39,7 +39,7 @@ class _LoginPageState extends State<LoginPage> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/images/bg.png'),
             fit: BoxFit.cover,
@@ -49,20 +49,20 @@ class _LoginPageState extends State<LoginPage> {
         child: SingleChildScrollView(
           child: SafeArea(
             child: Padding(
-              padding: .all(8.0),
+              padding: const .all(8.0),
               child: Form(
                 key: _formKey,
                 child: Column(
                   children: [
-                    SizedBox(height: 80),
+                    const SizedBox(height: 80),
                     Image.asset(
-                      "assets/images/logo.png",
+                      'assets/images/logo.png',
                       height: 200,
                       width: 200,
                     ),
 
-                    Text(
-                      "Welcome back to the movies.",
+                    const Text(
+                      'Welcome back to the movies.',
                       style: TextStyle(
                         fontSize: 18,
                         color: Colors.white,
@@ -70,27 +70,27 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     _gap,
-                    Text(
-                      "Your next favorite story is just a ticket away.",
+                    const Text(
+                      'Your next favorite story is just a ticket away.',
                       style: TextStyle(fontSize: 16, color: Colors.white),
                     ),
-                    SizedBox(height: 90),
+                    const SizedBox(height: 90),
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.7,
                       child: Column(
                         children: [
                           TextFormFielddWidget(
                             controller: emailController,
-                            labelText: "Email",
-                            errorText: "Please enter your email",
+                            labelText: 'Email',
+                            errorText: 'Please enter your email',
                             suffixIcon: Icons.email,
                             validator: loginModel.validateEmail,
                           ),
                           _gap,
                           TextFormFielddWidget(
                             controller: passwordController,
-                            labelText: "Password",
-                            errorText: "Please enter your password",
+                            labelText: 'Password',
+                            errorText: 'Please enter your password',
                             isObscure: isPasswordHidden,
                             suffixIcon: isPasswordHidden
                                 ? Icons.lock
@@ -104,19 +104,19 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           _gap,
                           MyButtonWidget(
-                            text: "Login",
+                            text: 'Login',
                             width: double.infinity,
                             backgroundColor: Colors.deepPurple,
-                            foregroundColor: Colors.white,
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
-                                if(loginModel.isValid){
+                                if (loginModel.isValid) {
                                   Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => DashboardPage(),
-                                  ),
-                                );
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const DashboardPage(),
+                                    ),
+                                  );
                                 }
                               }
                             },
@@ -127,10 +127,10 @@ class _LoginPageState extends State<LoginPage> {
                             child: RichText(
                               text: TextSpan(
                                 text: "Don't have an account?  ",
-                                style: TextStyle(color: Colors.white),
+                                style: const TextStyle(color: Colors.white),
                                 children: [
                                   TextSpan(
-                                    text: "Sign up",
+                                    text: 'Sign up',
                                     style: TextStyle(
                                       color: Colors.amber[300],
                                       fontWeight: .bold,
@@ -144,7 +144,7 @@ class _LoginPageState extends State<LoginPage> {
                                           context,
                                           MaterialPageRoute(
                                             builder: (context) =>
-                                                RegistrationPage(),
+                                                const RegistrationPage(),
                                           ),
                                         );
                                       },

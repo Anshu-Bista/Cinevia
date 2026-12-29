@@ -1,8 +1,10 @@
+import 'package:cinevia/theme/app_color.dart';
+import 'package:cinevia/theme/app_text_style.dart';
 import 'package:cinevia/widgets/button_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FeaturedMovieWidget extends StatelessWidget {
-  const FeaturedMovieWidget({
+  const new({
     super.key,
     required this.imageUrl,
     required this.title,
@@ -12,110 +14,102 @@ class FeaturedMovieWidget extends StatelessWidget {
     required this.onPressed,
   });
 
-  // Movie information
   final String imageUrl;
   final String title;
   final String description;
   final String subtitle;
   final String date;
-
-  // Button action
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // Background image
-        Image.network(
-          imageUrl,
+        SizedBox(
           width: double.infinity,
           height: 300,
-          fit: BoxFit.cover,
-        ),
-
-        // Black overlay
-        Positioned.fill(
-          child: Container(
-            color: Colors.black.withValues(alpha: 0.6),
+          child: Image.network(
+            imageUrl,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              return const ColoredBox(
+                color: AppColor.card,
+                child: Icon(
+                  Icons.movie,
+                  color: AppColor.textMuted,
+                  size: 50,
+                ),
+              );
+            },
           ),
         ),
 
-        // Movie information
+        Container(
+          width: double.infinity,
+          height: 300,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.transparent,
+                AppColor.background.withValues(alpha: 0.95),
+              ],
+            ),
+          ),
+        ),
+
         Positioned(
-          top: 20,
-          left: 16,
-          right: 16,
+          left: 20,
+          right: 20,
+          bottom: 20,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "NOW SHOWING",
-                style: TextStyle(
-                  color: Color.fromARGB(255, 108, 236, 112),
-                  fontSize: 13,
-                  fontWeight: .bold,
+                'NOW SHOWING',
+                style: AppTextStyle.label.copyWith(
+                  color: AppColor.success,
                   letterSpacing: 2,
                 ),
               ),
-
-              SizedBox(height: 8),
+              const SizedBox(height: 8),
 
               Text(
                 title,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: .bold,
-                ),
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.headingLarge,
               ),
-
-              SizedBox(height: 40),
+              const SizedBox(height: 6),
 
               Text(
                 description,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 15,
-                  fontWeight: .w600,
-                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.bodyMedium,
               ),
-
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
 
               Text(
                 subtitle,
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 13,
-                ),
+                style: AppTextStyle.bodySmall,
               ),
-
-              SizedBox(height: 80),
+              const SizedBox(height: 6),
 
               Text(
                 date,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: .bold,
-                ),
+                style: AppTextStyle.label,
+              ),
+              const SizedBox(height: 12),
+
+              MyButtonWidget(
+                text: 'Book Now',
+                onPressed: onPressed,
+                width: 150,
+                height: 45,
               ),
             ],
-          ),
-        ),
-
-        // Book Now button
-        Positioned(
-          bottom: 16,
-          right: 16,
-          child: MyButtonWidget(
-            text: "Book Now",
-            onPressed: onPressed,
-            width: 150,
-            height: 45,
           ),
         ),
       ],

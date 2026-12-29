@@ -1,5 +1,5 @@
-import 'package:cinevia/pages/login_page.dart';
 import 'package:cinevia/models/registration_model.dart';
+import 'package:cinevia/pages/login_page.dart';
 import 'package:cinevia/widgets/button_widget.dart';
 import 'package:cinevia/widgets/textfield_widget.dart';
 import 'package:flutter/gestures.dart';
@@ -27,7 +27,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
   final _formKey = GlobalKey<FormState>();
   final TapGestureRecognizer _loginRecognizer = TapGestureRecognizer();
-  final _gap = SizedBox(height: 14);
+  final _gap = const SizedBox(height: 14);
 
   @override
   void dispose() {
@@ -48,7 +48,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/images/bg.png'),
             fit: BoxFit.cover,
@@ -58,19 +58,19 @@ class _RegistrationPageState extends State<RegistrationPage> {
         child: SingleChildScrollView(
           child: SafeArea(
             child: Padding(
-              padding: .all(8),
+              padding: const .all(8),
               child: Form(
                 key: _formKey,
                 child: Column(
                   children: [
-                    SizedBox(height: 90),
+                    const SizedBox(height: 90),
                     Image.asset(
-                      "assets/images/logo.png",
+                      'assets/images/logo.png',
                       height: 100,
                       width: 200,
                     ),
-                    Text(
-                      "Every story begins somewhere.",
+                    const Text(
+                      'Every story begins somewhere.',
                       style: TextStyle(
                         fontSize: 18,
                         color: Colors.white,
@@ -78,39 +78,39 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       ),
                     ),
                     _gap,
-                    SizedBox(
+                    const SizedBox(
                       width: 300,
                       child: Text(
-                        "Create your account and let your next movie adventure begin.",
+                        'Create your account and let your next movie adventure begin.',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 16, color: Colors.white),
                       ),
                     ),
-                    SizedBox(height: 60),
+                    const SizedBox(height: 60),
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.7,
                       child: Column(
                         children: [
                           TextFormFielddWidget(
                             controller: nameController,
-                            labelText: "Name",
-                            errorText: "Please enter your name",
+                            labelText: 'Name',
+                            errorText: 'Please enter your name',
                             suffixIcon: Icons.person,
                             validator: registrationModel.validateName,
                           ),
                           _gap,
                           TextFormFielddWidget(
                             controller: emailController,
-                            labelText: "Email",
-                            errorText: "Please enter your email",
+                            labelText: 'Email',
+                            errorText: 'Please enter your email',
                             suffixIcon: Icons.email,
                             validator: registrationModel.validateEmail,
                           ),
                           _gap,
                           TextFormFielddWidget(
                             controller: mobileController,
-                            labelText: "Mobile Number",
-                            errorText: "Please enter your mobile number",
+                            labelText: 'Mobile Number',
+                            errorText: 'Please enter your mobile number',
                             suffixIcon: Icons.phone,
                             keyboardType: TextInputType.phone,
                             validator: registrationModel.validateMobile,
@@ -118,8 +118,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           _gap,
                           TextFormFielddWidget(
                             controller: passwordController,
-                            labelText: "Password",
-                            errorText: "Please enter your password",
+                            labelText: 'Password',
+                            errorText: 'Please enter your password',
                             isObscure: isPasswordHidden,
                             suffixIcon: isPasswordHidden
                                 ? Icons.lock
@@ -134,8 +134,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           _gap,
                           TextFormFielddWidget(
                             controller: confirmPasswordController,
-                            labelText: "Confirm Password",
-                            errorText: "Please enter your confirmed password",
+                            labelText: 'Confirm Password',
+                            errorText: 'Please enter your confirmed password',
                             isObscure: isConfirmPasswordHidden,
                             suffixIcon: isConfirmPasswordHidden
                                 ? Icons.lock
@@ -151,17 +151,16 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           ),
                           _gap,
                           MyButtonWidget(
-                            text: "Sign Up",
+                            text: 'Sign Up',
                             width: double.infinity,
                             backgroundColor: Colors.deepPurple,
-                            foregroundColor: Colors.white,
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 if (registrationModel.isValid) {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => LoginPage(),
+                                      builder: (context) => const LoginPage(),
                                     ),
                                   );
                                 }
@@ -173,11 +172,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             alignment: Alignment.bottomRight,
                             child: RichText(
                               text: TextSpan(
-                                text: "Already have an account?  ",
-                                style: TextStyle(color: Colors.white),
+                                text: 'Already have an account?  ',
+                                style: const TextStyle(color: Colors.white),
                                 children: [
                                   TextSpan(
-                                    text: "Login",
+                                    text: 'Login',
                                     style: TextStyle(
                                       color: Colors.amber[300],
                                       fontWeight: .bold,
@@ -190,7 +189,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) => LoginPage(),
+                                            builder: (context) =>
+                                                const LoginPage(),
                                           ),
                                         );
                                       },

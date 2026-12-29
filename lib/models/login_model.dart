@@ -1,12 +1,11 @@
-
 class LoginModel {
-  String email;
-  String password;
-
   LoginModel({
     this.email = '',
     this.password = '',
   });
+
+  String email;
+  String password;
 
   // Email validation
   String? validateEmail(String? value) {
@@ -14,8 +13,7 @@ class LoginModel {
       return 'Please enter your email';
     }
 
-    if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
-        .hasMatch(value.trim())) {
+    if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value.trim())) {
       return 'Enter a valid email address';
     }
 

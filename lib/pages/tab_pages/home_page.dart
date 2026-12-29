@@ -35,21 +35,21 @@ class HomePage extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         children: [
-          MovieCarouselWidget(),
-      
-          SizedBox(height: 30),
-      
+          const MovieCarouselWidget(),
+
+          const SizedBox(height: 30),
+
           GridView.builder(
             shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
+            physics: const NeverScrollableScrollPhysics(),
             itemCount: movies.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
               childAspectRatio: 0.54,
             ),
-      
+
             itemBuilder: (context, index) {
               final movie = movies[index];
               return MovieCardWidget(
@@ -66,4 +66,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-

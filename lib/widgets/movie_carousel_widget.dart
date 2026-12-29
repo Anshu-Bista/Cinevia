@@ -1,4 +1,3 @@
-
 import 'package:cinevia/widgets/featured_movie_widget.dart';
 import 'package:cinevia/widgets/page_indicator_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,16 +24,14 @@ class _MovieCarouselWidgetState extends State<MovieCarouselWidget> {
       'date': '01/04',
     },
     {
-      'imageUrl':
-          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaaUVokXZHLeLP0dqqZlIvHelWPCunaVNerXKvOb_RrQ&s',
+      'imageUrl': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaaUVokXZHLeLP0dqqZlIvHelWPCunaVNerXKvOb_RrQ&s',
       'title': 'Ramayana',
       'description': 'An epic journey begins',
       'subtitle': 'Experience the legendary tale',
       'date': '02/04',
     },
     {
-      'imageUrl':
-          'https://thumb.wikimedia.org/wikipedia/en/thumb/5/5e/GattoPoster.jpeg/250px-GattoPoster.jpeg',
+      'imageUrl': 'https://thumb.wikimedia.org/wikipedia/en/thumb/5/5e/GattoPoster.jpeg/250px-GattoPoster.jpeg',
       'title': 'Gatto',
       'description': 'A magical adventure awaits',
       'subtitle': 'Discover a world of imagination',
@@ -79,8 +76,7 @@ class _MovieCarouselWidgetState extends State<MovieCarouselWidget> {
             builder: (context, constraints) {
               return GestureDetector(
                 behavior: HitTestBehavior.translucent,
-                onTapUp: (details) =>
-                    handleTap(details, constraints),
+                onTapUp: (details) => handleTap(details, constraints),
                 child: PageView.builder(
                   controller: _pageController,
                   itemCount: movies.length,
@@ -112,9 +108,6 @@ class _MovieCarouselWidgetState extends State<MovieCarouselWidget> {
         PageIndicatorWidget(
           itemCount: movies.length,
           currentIndex: currentIndex,
-          activeColor: const Color.fromARGB(255, 192, 145, 5),
-          inactiveColor: Colors.transparent,
-          inactiveBorderColor: const Color.fromARGB(255, 192, 145, 5),
           dotSize: 8,
           spacing: 8,
         ),
