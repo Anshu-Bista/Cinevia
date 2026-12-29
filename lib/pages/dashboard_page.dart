@@ -13,7 +13,11 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedIndex = 0;
 
-  List<Widget> lstBottomPage = [HomePage(), SchedulePage(), ProfilePage()];
+  List<Widget> lstBottomPage = [
+    const HomePage(),
+    const SchedulePage(),
+    const ProfilePage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -21,18 +25,18 @@ class _DashboardPageState extends State<DashboardPage> {
       appBar: AppBar(),
 
       body: Padding(
-        padding: .symmetric(horizontal: 16, vertical: 10),
+        padding: const .symmetric(horizontal: 16, vertical: 10),
         child: lstBottomPage[_selectedIndex],
       ),
 
       bottomNavigationBar: BottomNavigationBar(
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.schedule),
-            label: "Schedule",
+            label: 'Schedule',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         backgroundColor: Colors.black,
         selectedItemColor: Colors.white,
