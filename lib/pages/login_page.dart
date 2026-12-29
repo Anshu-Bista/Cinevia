@@ -82,7 +82,6 @@ class _LoginPageState extends State<LoginPage> {
                           TextFormFielddWidget(
                             controller: emailController,
                             labelText: 'Email',
-                            errorText: 'Please enter your email',
                             suffixIcon: Icons.email,
                             validator: loginModel.validateEmail,
                           ),
@@ -90,7 +89,6 @@ class _LoginPageState extends State<LoginPage> {
                           TextFormFielddWidget(
                             controller: passwordController,
                             labelText: 'Password',
-                            errorText: 'Please enter your password',
                             isObscure: isPasswordHidden,
                             suffixIcon: isPasswordHidden
                                 ? Icons.lock

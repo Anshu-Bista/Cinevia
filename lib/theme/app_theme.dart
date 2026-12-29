@@ -8,6 +8,7 @@ class AppTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
+    fontFamily: 'Poppins',
 
     // General colours
     scaffoldBackgroundColor: AppColor.background,

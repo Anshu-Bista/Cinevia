@@ -50,6 +50,7 @@ class ProfileMenuItemWidget extends StatelessWidget {
             Text(
               title,
               style: TextStyle(
+                fontSize: 16,
                 color: isSelected
                     ? AppColor.textPrimary
                     : AppColor.textSecondary,

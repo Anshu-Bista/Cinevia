@@ -94,7 +94,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           TextFormFielddWidget(
                             controller: nameController,
                             labelText: 'Name',
-                            errorText: 'Please enter your name',
                             suffixIcon: Icons.person,
                             validator: registrationModel.validateName,
                           ),
@@ -102,7 +101,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           TextFormFielddWidget(
                             controller: emailController,
                             labelText: 'Email',
-                            errorText: 'Please enter your email',
                             suffixIcon: Icons.email,
                             validator: registrationModel.validateEmail,
                           ),
@@ -110,7 +108,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           TextFormFielddWidget(
                             controller: mobileController,
                             labelText: 'Mobile Number',
-                            errorText: 'Please enter your mobile number',
                             suffixIcon: Icons.phone,
                             keyboardType: TextInputType.phone,
                             validator: registrationModel.validateMobile,
@@ -119,7 +116,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           TextFormFielddWidget(
                             controller: passwordController,
                             labelText: 'Password',
-                            errorText: 'Please enter your password',
                             isObscure: isPasswordHidden,
                             suffixIcon: isPasswordHidden
                                 ? Icons.lock
@@ -135,7 +131,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           TextFormFielddWidget(
                             controller: confirmPasswordController,
                             labelText: 'Confirm Password',
-                            errorText: 'Please enter your confirmed password',
                             isObscure: isConfirmPasswordHidden,
                             suffixIcon: isConfirmPasswordHidden
                                 ? Icons.lock
