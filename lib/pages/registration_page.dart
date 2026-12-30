@@ -1,0 +1,209 @@
+import 'package:cinevia/models/registration_model.dart';
+import 'package:cinevia/pages/login_page.dart';
+import 'package:cinevia/widgets/button_widget.dart';
+import 'package:cinevia/widgets/textfield_widget.dart';
+import 'package:flutter/gestures.dart';
+import 'package:material_ui/material_ui.dart';
+
+class RegistrationPage extends StatefulWidget {
+  const RegistrationPage({super.key});
+
+  @override
+  State<RegistrationPage> createState() => _RegistrationPageState();
+}
+
+class _RegistrationPageState extends State<RegistrationPage> {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController mobileController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
+
+  final RegistrationModel registrationModel = RegistrationModel();
+
+  bool isPasswordHidden = true;
+  bool isConfirmPasswordHidden = true;
+
+  final _formKey = GlobalKey<FormState>();
+  final TapGestureRecognizer _loginRecognizer = TapGestureRecognizer();
+  final _gap = const SizedBox(height: 14);
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    mobileController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+
+    _loginRecognizer.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/bg.png'),
+            fit: BoxFit.cover,
+            alignment: Alignment(0.7, 0),
+          ),
+        ),
+        child: SingleChildScrollView(
+          child: SafeArea(
+            child: Padding(
+              padding: const .all(8),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 90),
+                    Image.asset(
+                      'assets/images/logo.png',
+                      height: 100,
+                      width: 200,
+                    ),
+                    const Text(
+                      'Every story begins somewhere.',
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.white,
+                        fontWeight: .bold,
+                      ),
+                    ),
+                    _gap,
+                    const SizedBox(
+                      width: 300,
+                      child: Text(
+                        'Create your account and let your next movie adventure begin.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 16, color: Colors.white),
+                      ),
+                    ),
+                    const SizedBox(height: 60),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.7,
+                      child: Column(
+                        children: [
+                          TextFormFielddWidget(
+                            controller: nameController,
+                            labelText: 'Name',
+                            suffixIcon: Icons.person,
+                            validator: registrationModel.validateName,
+                          ),
+                          _gap,
+                          TextFormFielddWidget(
+                            controller: emailController,
+                            labelText: 'Email',
+                            suffixIcon: Icons.email,
+                            validator: registrationModel.validateEmail,
+                          ),
+                          _gap,
+                          TextFormFielddWidget(
+                            controller: mobileController,
+                            labelText: 'Mobile Number',
+                            suffixIcon: Icons.phone,
+                            keyboardType: TextInputType.phone,
+                            validator: registrationModel.validateMobile,
+                          ),
+                          _gap,
+                          TextFormFielddWidget(
+                            controller: passwordController,
+                            labelText: 'Password',
+                            isObscure: isPasswordHidden,
+                            suffixIcon: isPasswordHidden
+                                ? Icons.lock
+                                : Icons.lock_open,
+                            onSuffixPressed: () {
+                              setState(() {
+                                isPasswordHidden = !isPasswordHidden;
+                              });
+                            },
+                            validator: registrationModel.validatePassword,
+                          ),
+                          _gap,
+                          TextFormFielddWidget(
+                            controller: confirmPasswordController,
+                            labelText: 'Confirm Password',
+                            isObscure: isConfirmPasswordHidden,
+                            suffixIcon: isConfirmPasswordHidden
+                                ? Icons.lock
+                                : Icons.lock_open,
+                            onSuffixPressed: () {
+                              setState(() {
+                                isConfirmPasswordHidden =
+                                    !isConfirmPasswordHidden;
+                              });
+                            },
+                            validator:
+                                registrationModel.validateConfirmPassword,
+                          ),
+                          _gap,
+                          MyButtonWidget(
+                            text: 'Sign Up',
+                            width: double.infinity,
+                            backgroundColor: Colors.deepPurple,
+                            onPressed: () {
+                              if (_formKey.currentState!.validate()) {
+                                if (registrationModel.isValid) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => const LoginPage(),
+                                    ),
+                                  );
+                                }
+                              }
+                            },
+                          ),
+                          _gap,
+                          Align(
+                            alignment: Alignment.bottomRight,
+                            child: RichText(
+                              text: TextSpan(
+                                text: 'Already have an account?  ',
+                                style: const TextStyle(color: Colors.white),
+                                children: [
+                                  TextSpan(
+                                    text: 'Login',
+                                    style: TextStyle(
+                                      color: Colors.amber[300],
+                                      fontWeight: .bold,
+                                      fontSize: 16,
+                                      decoration: TextDecoration.underline,
+                                      decorationColor: Colors.amber,
+                                    ),
+                                    recognizer: _loginRecognizer
+                                      ..onTap = () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                const LoginPage(),
+                                          ),
+                                        );
+                                      },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
