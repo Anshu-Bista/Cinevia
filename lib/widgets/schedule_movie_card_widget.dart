@@ -29,9 +29,10 @@ class ScheduleMovieCardWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Movie poster
+          // Movie poster
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.asset(
+            child: Image.network(
               movie['image'],
               width: 90,
               height: 135,
@@ -50,7 +51,6 @@ class ScheduleMovieCardWidget extends StatelessWidget {
               },
             ),
           ),
-
           const SizedBox(width: 12),
 
           // Movie information and showtimes
@@ -75,12 +75,14 @@ class ScheduleMovieCardWidget extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColor.card,
+                        color: AppColor.primary,
                         borderRadius: BorderRadius.circular(5),
                       ),
                       child: Text(
                         movie['rating'],
-                        style: AppTextStyle.bodySmall,
+                        style: AppTextStyle.bodySmall.copyWith(
+                          color: AppColor.textPrimary,
+                        ),
                       ),
                     ),
                   ],

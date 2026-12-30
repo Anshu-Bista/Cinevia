@@ -1,6 +1,7 @@
 import 'package:cinevia/pages/tab_pages/home_page.dart';
 import 'package:cinevia/pages/tab_pages/profile_page.dart';
 import 'package:cinevia/pages/tab_pages/schedule_page.dart';
+import 'package:cinevia/widgets/appbar_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -22,7 +23,7 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBarWidget(location: 'Kathmandu', showSearch: _selectedIndex ==0,),
 
       body: Padding(
         padding: const .symmetric(horizontal: 16, vertical: 10),

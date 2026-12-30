@@ -36,6 +36,7 @@ class HomePage extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         children: [
+
           const MovieCarouselWidget(),
 
           const SizedBox(height: 30),
