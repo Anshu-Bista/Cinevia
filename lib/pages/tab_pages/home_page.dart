@@ -1,3 +1,4 @@
+import 'package:cinevia/theme/app_text_style.dart';
 import 'package:cinevia/widgets/movie_card_widget.dart';
 import 'package:cinevia/widgets/movie_carousel_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +39,11 @@ class HomePage extends StatelessWidget {
           const MovieCarouselWidget(),
 
           const SizedBox(height: 30),
+
+          const Text(
+            'Now Showing',
+            style: AppTextStyle.headingSmall,
+          ),
 
           GridView.builder(
             shrinkWrap: true,
